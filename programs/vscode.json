@@ -2,23 +2,43 @@
     "files": [
         {
             "path": "$HOME/.vscode",
-            "movable": false,
-            "help": "Currently unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884 \n"
+            "movable": true,
+            "help": "Extensions alone can be moved using `VSCODE_EXTENSIONS=\"$XDG_DATA_HOME/vscode/extensions\"` or `--extensions-dir`, while `argv.json` and `cli/` stay hardcoded.\n\nTo relocate the entire directory (except `cli/`), use portable mode via an undocumented environment variable in a wrapper script / `.desktop` file (do **not** export globally if you also use VSCodium or VS Code forks):\n\n```bash\nmkdir -p \"$XDG_DATA_HOME/vscode\"\nexport VSCODE_PORTABLE=\"$XDG_DATA_HOME/vscode\"\nexport VSCODE_CLI_DATA_DIR=\"$XDG_DATA_HOME/vscode/cli\"\n```\n\nNote: `VSCODE_PORTABLE` is undocumented and may break in future updates; it also stores config (`user-data/`), data (`extensions/`), and shared state (`shared-data/`) in a single directory instead of splitting XDG dirs. Portable mode only activates if the target directory already exists.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/184646 , https://github.com/microsoft/vscode/issues/3884\n"
         },
         {
             "path": "$HOME/.vscode-insiders",
-            "movable": false,
-            "help": "Currently unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884 \n"
+            "movable": true,
+            "help": "Extensions alone can be moved using `VSCODE_EXTENSIONS=\"$XDG_DATA_HOME/vscode-insiders/extensions\"` or `--extensions-dir`, while `argv.json` and `cli/` stay hardcoded.\n\nTo relocate the entire directory (except `cli/`), use portable mode via an undocumented environment variable in a wrapper script / `.desktop` file (do **not** export globally if you also use stable VS Code, VSCodium, or forks):\n\n```bash\nmkdir -p \"$XDG_DATA_HOME/vscode-insiders\"\nexport VSCODE_PORTABLE=\"$XDG_DATA_HOME/vscode-insiders\"\nexport VSCODE_CLI_DATA_DIR=\"$XDG_DATA_HOME/vscode-insiders/cli\"\n```\n\nNote: `VSCODE_PORTABLE` is undocumented and may break in future updates; it also stores config (`user-data/`), data (`extensions/`), and shared state (`shared-data/`) in a single directory instead of splitting XDG dirs. Portable mode only activates if the target directory already exists.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/184646 , https://github.com/microsoft/vscode/issues/3884\n"
         },
         {
             "path": "$HOME/.vscode-oss",
-            "movable": false,
-            "help": "Currently unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884 \n"
+            "movable": true,
+            "help": "Extensions alone can be moved using `VSCODE_EXTENSIONS=\"$XDG_DATA_HOME/vscodium/extensions\"` or `--extensions-dir`, while `argv.json` and `cli/` stay hardcoded.\n\nTo relocate the entire directory (except `cli/`), use portable mode via an undocumented environment variable in a wrapper script / `.desktop` file (do **not** export globally if you also use VS Code or other forks):\n\n```bash\nmkdir -p \"$XDG_DATA_HOME/vscodium\"\nexport VSCODE_PORTABLE=\"$XDG_DATA_HOME/vscodium\"\nexport VSCODE_CLI_DATA_DIR=\"$XDG_DATA_HOME/vscodium/cli\"\n```\n\nNote: `VSCODE_PORTABLE` is undocumented and may break in future updates; it also stores config (`user-data/`), data (`extensions/`), and shared state (`shared-data/`) in a single directory instead of splitting XDG dirs. Portable mode only activates if the target directory already exists.\n\n_Relevant issues:_ https://github.com/VSCodium/vscodium/issues/2825 , https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/184646\n"
         },
         {
-            "help": "Currently only partially supported.\n\nEach of vscode's remote development extensions will create and use a `vscode-server` directory in a user's home folder each time a host is connected to.\n\nUnfortunately, the SSH extension is the only extension that has a setting that can change the location of `vscode-server`. Both the container extension and the WSL extension are missing the option of changing their `vscode-server` directories.\n\nEven so, the SSH extension only allows you to define paths for individual hosts. It doesn't allow for a default path for all ssh connections.\n\nTo edit the host paths, you either need to change your remote SSH settings in the vscode application itself, or edit your vscode user settings json file.\n\nAny changes you make need to be made on the machine you use to connect to a host, not the remote host itself.\n\n*Method 1: using the vscode application*\n\nOpen vscode and open your settings menu by pressing `Ctrl+,`.\n\nIn the search bar, type `Server Install Path` or `remote.SSH.serverInstallPath`.\n\nA setting called `Remote.SSH: Server Install Path` should appear with a map of items and values underneath its description.\n\nWith the hostname as the item and the value as `$HOME/.local/share/vscode-server`, enter each SSH remote you want to have changed.\n\nEx.\n\n| Item      | Value                            |\n| --------  | -------------------------------- |\n| hostname  | $HOME/.local/share/vscode-server |\n| hostname2 | $HOME/.local/share/vscode-server |\n\n*Method 2: editing the user settings file (settings.json)*\n\nFind and open your vscode user settings file. Depending on your platform, your user settings file can be in one of three different places:\n\n- Windows - `%APPDATA%\\Code\\User\\settings.json`\n- macOS - `$HOME/Library/Application\\ Support/Code/User/settings.json`\n- Linux - `$HOME/.config/Code/User/settings.json`\n\nSame to the application method, you need to define each individual host with its directory path in your settings file.\n\nTo add your hosts, add a map to the file with the title as `remote.SSH.serverInstallPath`, your hostnames as the items, and `$HOME/.local/share/vscode-server` as the values.\n\nEx.\n\n```json\n\"remote.SSH.serverInstallPath\": {\n    \"hostname\": \"$HOME/.local/share/vscode-server\",\n    \"hostname2\": \"$HOME/.local/share/vscode-server\"\n}\n```\n\n_Relevant issue:_ https://github.com/microsoft/vscode-remote-release/issues/6837\n",
+            "path": "$HOME/.vscode-shared",
+            "movable": true,
+            "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/vscode-shared\"` in a wrapper script and updating your `.desktop` file (or via `VSCODE_PORTABLE`, which places it under `$VSCODE_PORTABLE/shared-data`).\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+        },
+        {
+            "path": "$HOME/.vscode-insiders-shared",
+            "movable": true,
+            "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/vscode-insiders-shared\"` in a wrapper script and updating your `.desktop` file (or via `VSCODE_PORTABLE`, which places it under `$VSCODE_PORTABLE/shared-data`).\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+        },
+        {
+            "path": "$HOME/.vscode-oss-shared",
+            "movable": true,
+            "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/vscodium-shared\"` in a wrapper script and updating your `.desktop` file (or via `VSCODE_PORTABLE`, which places it under `$VSCODE_PORTABLE/shared-data`).\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/VSCodium/vscodium/issues/2825\n"
+        },
+        {
+            "path": "$HOME/.vscode-server",
             "movable": false,
-            "path": "$HOME/.vscode-server"
+            "help": "Created on remote hosts. Relocatable only for Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/vscode-server\"\n}\n```\n\nDev Containers, WSL, and global SSH defaults are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+        },
+        {
+            "path": "$HOME/.vscode-server-insiders",
+            "movable": false,
+            "help": "Created on remote hosts. Relocatable only for Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/vscode-server-insiders\"\n}\n```\n\nDev Containers, WSL, and global SSH defaults are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
         }
     ],
     "name": "visual studio code"

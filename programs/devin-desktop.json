@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.devin",
+      "movable": false,
+      "help": "Extensions and agent state for Devin Desktop (formerly Windsurf). Extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/devin/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, `argv.json` and agent/worker state are still hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.devin-shared",
+      "movable": true,
+      "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/devin-shared\"` in a wrapper script and updating your `.desktop` file.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.devin-server",
+      "movable": false,
+      "help": "Created on remote hosts (SSH/WSL). Devin Desktop's built-in Remote-SSH extension (`codeium.windsurf-remote-openssh`) uses the `remote.devinSSH.*` namespace instead of `remote.SSH.*`, and a `serverInstallPath` setting is currently unsupported/unconfirmed.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.codeium",
+      "movable": false,
+      "help": "Active configuration and state directory still used after the Windsurf → Devin Desktop rebrand (contains Cascade `mcp_config.json`, memories, global skills/workflows, and CLI shims in `windsurf/bin/`). Do not delete; currently unsupported.\n"
+    },
+    {
+      "path": "$HOME/.windsurf",
+      "movable": true,
+      "help": "Legacy directory from older Windsurf versions prior to the Devin Desktop rebrand. After running the \"Migrate from Windsurf\" prompt, this directory is only kept read-only and can be safely deleted.\n"
+    },
+    {
+      "path": "$HOME/.windsurf-shared",
+      "movable": true,
+      "help": "Legacy shared storage directory from Windsurf (VS Code 1.118+). After migrating to Devin Desktop (`~/.devin-shared`), it can be safely deleted, or moved via `--shared-data-dir` on older builds.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/330061\n"
+    },
+    {
+      "path": "$HOME/.windsurf-server",
+      "movable": true,
+      "help": "Legacy remote server directory from older Windsurf versions. Can be safely deleted from remote/WSL hosts (note: if left behind on WSL, Devin Desktop copies it into `~/.devin-server`).\n"
+    },
+    {
+      "path": "$HOME/CascadeProjects",
+      "movable": true,
+      "help": "Default scratchpad directory created by Cascade when starting projects without an open workspace. Can be moved to your preferred projects folder (or overridden via `files.dialog.defaultPath`) or safely deleted if empty.\n"
+    }
+  ],
+  "name": "Devin Desktop"
+}

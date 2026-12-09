@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.qoder",
+      "movable": false,
+      "help": "Used by Qoder IDE and Qoder CLI (International edition). IDE extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/qoder/extensions\"`, while Qoder CLI reads `QODER_CONFIG_DIR` / `QODER_HOME`.\n\nHowever, Qoder IDE's `argv.json` and default extension path remain hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.qoder-cn",
+      "movable": false,
+      "help": "Used by Qoder CN IDE and CLI (China edition, formerly Tongyi Lingma). IDE extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/qoder-cn/extensions\"`, while Qoder CN CLI reads `QODERCN_CONFIG_DIR` / `QODER_CN_HOME`.\n\nHowever, `argv.json` remains hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.qoder-server",
+      "movable": false,
+      "help": "Created on remote hosts / WSL by Qoder IDE. Relocatable only for Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/qoder-server\"\n}\n```\n\nGlobal SSH defaults and WSL are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.qoder-cn-server",
+      "movable": false,
+      "help": "Created on remote hosts / WSL by Qoder CN IDE. Relocatable only for Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/qoder-cn-server\"\n}\n```\n\nGlobal SSH defaults and WSL are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    }
+  ],
+  "name": "Qoder"
+}

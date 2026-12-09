@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.pearai",
+      "movable": false,
+      "help": "Stores PearAI IDE extensions (`VSCODE_EXTENSIONS=\"$XDG_DATA_HOME/pearai/extensions\"` or `--extensions-dir`), `argv.json`, and Continue-derived AI config/sessions (`config.json`, `config.ts`, `sessions/`).\n\nWhile VS Code's `VSCODE_PORTABLE` can move the editor's `extensions/` and `argv.json`, PearAI's AI submodule still reads `~/.pearai`.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.pearai-server",
+      "movable": false,
+      "help": "Created on remote hosts / WSL by PearAI. Relocatable only for Remote-SSH via `\"remote.SSH.serverInstallPath\"` in the client's `settings.json`; WSL and global SSH defaults are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    }
+  ],
+  "name": "PearAI"
+}

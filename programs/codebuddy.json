@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.codebuddy",
+      "movable": false,
+      "help": "Configuration, custom models (`models.json`), MCP config (`mcp.json`), skills, and projects shared by Tencent CodeBuddy IDE and CodeBuddy Code CLI. Currently unsupported.\n"
+    },
+    {
+      "path": "$HOME/.codebuddy.json",
+      "movable": true,
+      "help": "Legacy configuration file from older CodeBuddy versions, superseded by `~/.codebuddy/mcp.json`. Can be migrated into `~/.codebuddy/mcp.json` or safely deleted if unused.\n"
+    }
+  ],
+  "name": "CodeBuddy"
+}
