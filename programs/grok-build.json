@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.cursor",
+      "movable": false,
+      "help": "Extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/cursor/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, `argv.json`, agent memory/transcripts, `mcp.json`, and global rules (`rules/`) are still hardcoded here (even after the November 2026 Grok Build rename).\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.cursor-shared",
+      "movable": true,
+      "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/cursor-shared\"` in a wrapper script and updating your `.desktop` file.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.cursor-server",
+      "movable": false,
+      "help": "Created on remote hosts. Relocatable for Anysphere Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/cursor-server\"\n}\n```\n\nGlobal SSH defaults and remote `~/.cursor/` agent state are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.grok",
+      "movable": false,
+      "help": "Created by the Grok Build Terminal UI (`grok` CLI, unified with Cursor CLI in November 2026) for `config.toml` and workflows. Currently hardcoded.\n"
+    }
+  ],
+  "name": "Grok Build (Cursor)"
+}

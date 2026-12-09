@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.positron",
+      "movable": true,
+      "help": "Since Positron 2026.11.0, extensions alone can be moved using `POSITRON_EXTENSIONS=\"$XDG_DATA_HOME/positron/extensions\"` (older builds used `VSCODE_EXTENSIONS`) or `--extensions-dir`, while `argv.json` and `cli/` remain hardcoded.\n\nTo relocate the entire directory (except `cli/`), use portable mode via `POSITRON_PORTABLE` in a wrapper script / `.desktop` file:\n\n```bash\nmkdir -p \"$XDG_DATA_HOME/positron\"\nexport POSITRON_PORTABLE=\"$XDG_DATA_HOME/positron\"\nexport VSCODE_CLI_DATA_DIR=\"$XDG_DATA_HOME/positron/cli\"\n```\n\nNote: `POSITRON_PORTABLE` is undocumented and combines config, data, and shared state into one directory; it only activates if the target directory already exists.\n\n_Relevant issues:_ https://github.com/posit-dev/positron/issues/13598 , https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.positron-shared",
+      "movable": true,
+      "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/positron-shared\"` in a wrapper script and updating your `.desktop` file (or via `POSITRON_PORTABLE`, which places it under `$POSITRON_PORTABLE/shared-data`).\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.positron-server",
+      "movable": true,
+      "help": "Created on remote Linux hosts via Remote-SSH. Since Positron 2026.02.0, all server data (`bin/`, `data/`, `extensions/`) can be relocated via the client's `settings.json` (supports `*` as a wildcard):\n\n```json\n\"remoteSSH.serverInstallPath\": {\n  \"*\": \"$HOME/.local/share/positron-server\"\n}\n```\n\n_Relevant issue:_ https://github.com/posit-dev/positron/issues/11370\n"
+    }
+  ],
+  "name": "Positron"
+}
