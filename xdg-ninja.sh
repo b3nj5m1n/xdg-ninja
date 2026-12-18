@@ -145,7 +145,7 @@ retrieve_existing_filename() {
     if has_pattern "$FILE_PATH"; then
         dir="$(dirname "$FILE_PATH")"
         part="$(basename "$FILE_PATH")"
-        find "$dir" -maxdepth 1 -name "$part" -print -quit 2>/dev/null
+        file=$(find "$dir" -maxdepth 1 -name "$part" -print -quit 2>/dev/null)
     else
         if [ -e "$FILE_PATH" ]; then
             file="$FILE_PATH"
