@@ -1,0 +1,10 @@
+{
+    "name": "conan2",
+    "files": [
+        {
+            "path": "$HOME/.conan2",
+            "movable": true,
+            "help": "Export the following environment variable:\n\n```bash\nexport CONAN_HOME=\"$XDG_CONFIG_HOME\"\n```\nThis will set the directory in which `.conan2` will be created.\n"
+        }
+    ]
+}
