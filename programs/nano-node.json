@@ -1,0 +1,10 @@
+{
+    "files": [
+        {
+            "help": "Export the following environment variable (read by `nano_node`, `nano_rpc` and `nano_wallet` since V27.0; the data then lives in _$XDG_DATA_HOME/Nano_):\n\n```bash\nexport NANO_APP_PATH=\"$XDG_DATA_HOME\"\n```\n\nAlternatively, start the node with `nano_node --daemon --data_path \"$XDG_DATA_HOME\"/Nano`.\n\n_Note: move the existing contents over, they hold the ledger and the node wallets (`wallets.ldb`)._\n",
+            "movable": true,
+            "path": "$HOME/Nano"
+        }
+    ],
+    "name": "nano-node"
+}
