@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.trae",
+      "movable": false,
+      "help": "Extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/trae/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, `argv.json`, `sandbox.json`, `mcp.json`, and agent skills/rules are still hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.trae-cn",
+      "movable": false,
+      "help": "Used by Trae CN (China edition). Extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/trae-cn/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, `argv.json`, `sandbox.json`, `mcp.json`, and agent skills/rules are still hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.trae-shared",
+      "movable": true,
+      "help": "Can be moved by passing `--shared-data-dir \"$XDG_STATE_HOME/trae-shared\"` in a wrapper script and updating your `.desktop` file.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/330061 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.trae-server",
+      "movable": false,
+      "help": "Created on remote hosts by Trae's Remote-SSH / WSL backend. Relocation via `remote.SSH.serverInstallPath` is unsupported/unconfirmed in Trae's built-in SSH resolver (only works if using a third-party `open-remote-ssh`-based extension such as `labring.open-remote-ssh-for-trae`).\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.trae-cn-server",
+      "movable": false,
+      "help": "Created on remote hosts by Trae CN's Remote-SSH / WSL backend. Relocation via `remote.SSH.serverInstallPath` is unsupported/unconfirmed in Trae CN's built-in SSH resolver (only works if using a third-party `open-remote-ssh`-based extension such as `labring.open-remote-ssh-for-trae`).\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    }
+  ],
+  "name": "Trae"
+}

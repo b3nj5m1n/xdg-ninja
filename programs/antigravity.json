@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.antigravity-ide",
+      "movable": false,
+      "help": "Extensions and IDE state for Google Antigravity IDE (the VS Code fork, separated from the standalone Antigravity 2.0 App in May 2026). Extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/antigravity-ide/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, `argv.json` and IDE state are still hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.antigravity",
+      "movable": true,
+      "help": "Legacy directory from pre-2.0 Google Antigravity releases before the split into Antigravity 2.0 App and Antigravity IDE. If you have migrated your extensions and settings to `~/.antigravity-ide`, this directory can be safely deleted.\n"
+    },
+    {
+      "path": "$HOME/.antigravity-server",
+      "movable": false,
+      "help": "Created on remote hosts by Antigravity IDE's Remote-SSH. Relocatable only for Remote-SSH via the client's `settings.json`:\n\n```json\n\"remote.SSH.serverInstallPath\": {\n  \"my-host\": \"$HOME/.local/share/antigravity-server\"\n}\n```\n\nGlobal SSH defaults and WSL are unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.antigravity-hub-server",
+      "movable": false,
+      "help": "Created on remote Linux hosts by the standalone Antigravity 2.0 App over OpenSSH. Currently unsupported.\n"
+    },
+    {
+      "path": "$HOME/.gemini",
+      "movable": false,
+      "help": "Used by Antigravity App, Antigravity IDE, and Antigravity CLI (`agy`) for agent state, MCP config (`config/mcp_config.json`), and brains (`~/.gemini/antigravity*`), shared with Gemini CLI. Unlike Gemini CLI (which honors `GEMINI_CLI_HOME`), Antigravity currently hardcodes `~/.gemini`.\n"
+    }
+  ],
+  "name": "Google Antigravity"
+}

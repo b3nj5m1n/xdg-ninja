@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "path": "$HOME/.kiro",
+      "movable": false,
+      "help": "Used by both Kiro IDE and Kiro CLI / Agent.\n\n- Kiro Agent / CLI (V3) configuration, sign-ins, sessions, MCP config, Skills, Steering, Powers, and Hooks can be relocated by setting `KIRO_HOME` to an absolute path (e.g. `export KIRO_HOME=\"$XDG_CONFIG_HOME/kiro\"`).\n- Kiro IDE extensions can be moved using `--extensions-dir \"$XDG_DATA_HOME/kiro/extensions\"` in a wrapper script and updating your `.desktop` file.\n\nHowever, Kiro IDE's `argv.json` is still hardcoded here.\n\n_Relevant issues:_ https://github.com/microsoft/vscode/issues/162712 , https://github.com/microsoft/vscode/issues/3884\n"
+    },
+    {
+      "path": "$HOME/.kiro-server",
+      "movable": false,
+      "help": "Created on remote hosts by Kiro's Remote-SSH / Dev Containers backends (`kiro-remote` or `open-remote-ssh`).\n\nIf you use an `open-remote-ssh`-based extension, it can be relocated per host via `\"remote.SSH.serverInstallPath\"` in `settings.json`; relocation in Kiro's built-in `kiro-remote` extension is unconfirmed/unsupported.\n\n_Relevant issue:_ https://github.com/microsoft/vscode/issues/3884\n"
+    }
+  ],
+  "name": "Kiro"
+}
