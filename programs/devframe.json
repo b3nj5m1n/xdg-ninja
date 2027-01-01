@@ -1,0 +1,10 @@
+{
+    "name": "devframe",
+    "files": [
+        {
+            "path": "$HOME/.devframe/instances",
+            "movable": true,
+            "help": "Set the same instance directory for dev servers and `devframe connect`:\n\n```bash\nexport DEVFRAME_INSTANCES_DIR=\"${XDG_RUNTIME_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}}/devframe/instances\"\nmkdir -p \"$DEVFRAME_INSTANCES_DIR\"\n```\n\nRestart running dev servers with this setting so they register in the new directory.\n\nSee [Devframe DF0045](https://devfra.me/errors/DF0045).\n"
+        }
+    ]
+}
